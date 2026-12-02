@@ -1,4 +1,4 @@
-# ASR Pharmacy - Complete Codebase Flow Analysis
+# Pharmacy Management - Complete Codebase Flow Analysis
 
 ## 1. Application Initialization Flow
 

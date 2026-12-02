@@ -289,7 +289,7 @@ const Sidebar = ({
             <Logo className="w-8 h-8" textClassName="text-white" />
             {isSidebarExpanded && (
               <span className="font-bold text-lg" style={{ color: 'var(--sidebar-text)' }}>
-                ASR Pharmacy
+                Pharmacy Management
               </span>
             )}
             <button

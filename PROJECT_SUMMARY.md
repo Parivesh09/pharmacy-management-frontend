@@ -1,7 +1,7 @@
-# ASR Pharmacy - Complete Project Summary & Documentation
+# Pharmacy Management - Complete Project Summary & Documentation
 
 ## Overview
-**ASR Pharmacy** is a full-featured pharmacy management system providing point-of-sale (POS), inventory, accounting, and reporting capabilities. It combines a modern React frontend with a robust Node.js + Express + PostgreSQL backend. The project emphasizes modularity, role/permission-driven access, and extensibility for future ERP-style features.
+**Pharmacy Management** is a full-featured pharmacy management system providing point-of-sale (POS), inventory, accounting, and reporting capabilities. It combines a modern React frontend with a robust Node.js + Express + PostgreSQL backend. The project emphasizes modularity, role/permission-driven access, and extensibility for future ERP-style features.
 
 > Quick snapshot: **Frontend** built with React + Tailwind, **Backend** with Express + Sequelize (Postgres), **Auth** with JWT, and **API docs** via Swagger.
 
