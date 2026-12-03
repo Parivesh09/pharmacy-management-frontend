@@ -28,7 +28,7 @@ const AppLayout = () => {
           isCollapsed={isCollapsed}
           onMenuClick={handleMenuClick}
         />
-        <main className="flex-1 overflow-y-auto pt-14">
+        <main id="main-content" className="flex-1 overflow-y-auto pt-14">
           <AppRoutes />
         </main>
       </div>
