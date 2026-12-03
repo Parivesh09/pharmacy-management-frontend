@@ -48,13 +48,10 @@ function App() {
 
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    const user = localStorage.getItem("user");
-    if (token && user) {
-      dispatch(setUser({ user: JSON.parse(user), token }));
+    if (!isAuthenticated) {
+      setRestoring(false);
     }
-    setRestoring(false);
-  }, [dispatch]);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (userCompanies?.data?.length > 0) {

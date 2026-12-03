@@ -28,15 +28,36 @@ import { stationApi } from './services/stationApi';
 import { userCompanyApi } from './services/userCompanyApi';
 import { posApi } from './services/posApi';
 
-import storage from 'redux-persist/lib/storage';
-import { persistReducer, persistStore } from 'redux-persist';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
+import userReducer from './services/userSlice';
 
-const persistConfig = {
-  key: 'root',
-  storage,
-  whitelist: ['user'],
-};
+import { authApi } from './services/authApi';
+import { userApi } from './services/userApi';
+import { companyApi } from './services/companyApi';
+import { storeApi } from './services/storeApi';
+import { itemApi } from './services/itemApi';
+import { hsnApi } from './services/hsnApi';
+import { rackApi } from './services/rackApi';
+import { saltApi } from './services/saltApi';
+import { unitApi } from './services/unitApi';
+import { mfrApi } from './services/mfrApi';
+import { patientApi } from './services/patientApi';
+import { prescriptionApi } from './services/prescriptionApi';
+import { doctorApi } from './services/doctorApi';
+import { groupApi } from './services/groupApi';
+import { ledgerApi } from './services/ledgerApi';
+import { transactionApi } from './services/transactionApi';
+import { salesBillApi } from './services/salesBillApi';
+import { ledgerEntryApi } from './services/ledgerEntryApi';
+import { saleMasterApi } from './services/saleMasterApi';
+import { purchaseMasterApi } from './services/purchaseMasterApi';
+import { purchaseBillApi } from './services/purchaseBillApi';
+import { batchApi } from './services/batchApi';
+import { stationApi } from './services/stationApi';
+import { userCompanyApi } from './services/userCompanyApi';
+import { posApi } from './services/posApi';
+
 
 const rootReducer = combineReducers({
     [authApi.reducerPath]: authApi.reducer,
@@ -65,12 +86,11 @@ const rootReducer = combineReducers({
     [userCompanyApi.reducerPath]: userCompanyApi.reducer,
     [posApi.reducerPath]: posApi.reducer,
     user: userReducer,
-  })
-const persistedReducer = persistReducer(persistConfig, rootReducer);
+  });
 
 export const store = configureStore({
   devTools: true,
-  reducer: persistedReducer,
+  reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({ serializableCheck: false }).concat(
       authApi.middleware,
@@ -99,6 +119,4 @@ export const store = configureStore({
       userCompanyApi.middleware,
       posApi.middleware,
     ),
-}); 
-
-export const persistor = persistStore(store);
+});

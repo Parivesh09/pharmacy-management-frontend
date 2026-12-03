@@ -63,8 +63,6 @@ const userSlice = createSlice({
       state.currentCompany = null;
       state.loading = false;
       state.error = null;
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
     },
     clearError: (state) => {
       state.error = null;

@@ -6,7 +6,7 @@ const baseQueryWithAuth = fetchBaseQuery({
     ? `${import.meta.env.VITE_BACKEND_BASE_URL}/pharmacy/auth`
     : "/api/auth",
   prepareHeaders: (headers, { getState }) => {
-    const token = getState()?.user?.token || localStorage.getItem("token");
+    const token = getState()?.user?.token;
     if (!headers.has("Content-Type")) {
       headers.set("Content-Type", "application/json");
     }
