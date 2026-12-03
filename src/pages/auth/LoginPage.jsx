@@ -96,6 +96,11 @@ const LoginPage = () => {
       };
 
       dispatch(setUser({ user, token: response.data.accessToken }));
+      localStorage.setItem("token", response.data.accessToken);
+      if (response.data.refreshToken) {
+        localStorage.setItem("refreshToken", response.data.refreshToken);
+      }
+      localStorage.setItem("user", JSON.stringify(user));
 
       const primaryCompany = user.userCompanies.find(
         (company) => company.isPrimary === true
@@ -157,7 +162,7 @@ const LoginPage = () => {
               textClassName="text-2xl" 
             />
           </div>
-          <h2 className="text-3xl font-bold text-(--text-main) tracking-tight">ASR Pharmacy</h2>
+          <h2 className="text-3xl font-bold text-(--text-main) tracking-tight">Pharmacy Management</h2>
           <p className="text-(--text-main) opacity-60 mt-2 text-sm">Sign in to your account</p>
         </div>
 
