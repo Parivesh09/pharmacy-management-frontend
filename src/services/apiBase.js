@@ -27,11 +27,15 @@ return async (args, api, extraOptions) => {
       console.log('Token expiration detected:', errorData);
 
       try {
-        const refreshResult = await baseQuery({
+        const refreshResult = await baseQuery(
+          {
             url: "/auth/refresh",
             method: "POST",
             credentials: "include"
-        }, api, extraOptions);
+          },
+          api,
+          extraOptions
+        );
 
         if (refreshResult.data && refreshResult.data.success) {
             const newAccessToken = refreshResult.data.data.accessToken;
@@ -51,11 +55,6 @@ return async (args, api, extraOptions) => {
       console.log('Logging out due to token expiration');
       showToast("Session expired. Please login again.", { type: "warning" });
       api.dispatch(logout());
-
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      localStorage.removeItem('refreshToken');
-      localStorage.removeItem('companyId');
 
       setTimeout(() => {
         window.location.href = "/";
