@@ -413,3 +413,156 @@ const DataTable = ({
               </select>
             </div>
           })
+        </div>
+      </div>
+
+      <div className="overflow-x-auto flex-1 min-h-0">
+        <table className="min-w-full divide-y divide-gray-100 dark:divide-white/5 text-xs sm:text-sm">
+          <thead className="bg-(--sidebar-active-bg)/50 backdrop-blur-md sticky top-0 z-20">
+            <tr>
+              {enableRowNumbers && (
+                <th
+                  className="px-6 py-5 text-left text-[10px] font-bold text-gray-400 uppercase tracking-widest w-10 border-b border-gray-100 dark:border-white/5"
+                  title="Row Number"
+                >
+                  #
+                </th>
+              )}
+              {columns.map((column, idx) => (
+                <th
+                  key={idx}
+                  className={`px-6 py-5 text-left text-[10px] font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 dark:border-white/5 ${
+                    column.sortable && enableSorting ? "cursor-pointer hover:bg-(--sidebar-active-bg)/30" : ""
+                  }`}
+                  onClick={() => column.sortable && enableSorting && handleSort(column.key)}
+                  title={column.title}
+                >
+                  <div className="flex items-center gap-1">
+                    {column.title}
+                    {column.sortable && enableSorting && sortConfig.key === column.key && (
+                      <span className="text-(--primary-color)">
+                        {sortConfig.direction === "asc" ? "▲" : "▼"}
+                      </span>
+                    )}
+                  </div>
+                </th>
+              ))}
+              {(onView || onEdit || onDelete) && (
+                <th className="px-6 py-5 text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 dark:border-white/5 w-24">
+                  Actions
+                </th>
+              )}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-50 dark:divide-white/5">
+            {paginatedData.map((row, rowIndex) => (
+              <tr
+                key={row.id || rowIndex}
+                ref={el => (rowRefs.current[rowIndex] = el)}
+                className={`group/row hover:bg-(--sidebar-active-bg)/30 cursor-pointer transition-all duration-300 ${
+                  selectedRow?.id === row.id ? "bg-(--sidebar-active-bg) shadow-inner" : ""
+                }`}
+                onClick={() => onRowSelect && onRowSelect(row)}
+              >
+                {enableRowNumbers && (
+                  <td className="px-6 py-4 text-xs font-medium text-gray-500">
+                    {(page - 1) * pageSize + rowIndex + 1}.
+                  </td>
+                )}
+                {columns.map((column, colIdx) => (
+                  <td
+                    key={colIdx}
+                    className={`px-6 py-4 whitespace-nowrap text-xs font-bold text-(--text-main) ${
+                      column.key === columns[0]?.key && "font-semibold"
+                    }`}
+                    title={getNestedValue(row, column.key)}
+                  >
+                    {column.render
+                      ? column.render(getNestedValue(row, column.key), row)
+                      : getNestedValue(row, column.key) || "-"}
+                  </td>
+                ))}
+                {(onView || onEdit || onDelete) && (
+                  <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                    <div className="flex justify-center gap-1 opacity-40 group-hover/row:opacity-100 transition-all">
+                      {onView && (
+                        <Tooltip content="View details">
+                          <IconButton
+                            icon={Eye}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onView(row);
+                            }}
+                            className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-all border-none"
+                            aria-label="View"
+                          />
+                        </Tooltip>
+                      )}
+                      {onEdit && (
+                        <Tooltip content="Edit">
+                          <IconButton
+                            icon={Edit}
+                            disabled={row.isDefault}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onEdit(row);
+                            }}
+                            className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-all border-none disabled:opacity-50"
+                            aria-label="Edit"
+                          />
+                        </Tooltip>
+                      )}
+                      {onDelete && (
+                        <Tooltip content="Delete">
+                          <IconButton
+                            icon={Trash2}
+                            disabled={row.isDefault}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onDelete(row);
+                            }}
+                            className="w-8 h-8 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all border-none disabled:opacity-50"
+                            aria-label="Delete"
+                          />
+                        </Tooltip>
+                      )}
+                    </div>
+                  </td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {onLoadMore && (
+        <div ref={loadMoreRef} className="py-4 flex justify-center min-h-[50px]">
+          {isLoadingMore && hasMore && (
+            <div className="flex flex-col items-center gap-2 animate-pulse">
+              <Loader />
+              <span className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">Loading more records...</span>
+            </div>
+          )}
+          {!isLoadingMore && !hasMore && data.length > 0 && (
+            <span className="text-gray-300 text-[10px] font-bold uppercase tracking-widest italic opacity-50">End of records</span>
+          )}
+        </div>
+      )}
+
+      {!enableInfiniteScroll && enablePagination && totalItems > pageSize && (
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          pageSize={pageSize}
+          totalItems={totalItems}
+          onPageChange={onPageChange}
+          onPageSizeChange={onPageSizeChange}
+          pageSizes={DEFAULT_PAGE_SIZES}
+          enablePageSizeSelector={enablePageSizeSelector}
+        />
+      )}
+    </div>
+  );
+};
+
+export default DataTable;
